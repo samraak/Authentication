@@ -25,7 +25,7 @@ class RegisterRequest extends FormRequest
         return [
              'name'=>['required','string'],
           'email' =>['required','email'],
-          'password'=>['required','string'],
+          'password'=>['required','string','confirmed'],
         ];
     }
     public function messages():array
@@ -36,6 +36,7 @@ class RegisterRequest extends FormRequest
             'email.email' => 'Please enter a valid email address.',
             'password.required' => 'Password is required.',
             'password.string' => 'Password must be a valid string.',
+            'passsword.confirmed'=>'Password confirmation does not match.',
         ];
     }
 }

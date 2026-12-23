@@ -101,7 +101,7 @@
         @csrf
 
         <label>Email Address</label>
-        <input type="email" name="email" value="{{ old('email') }}" placeholder="Enter your email">
+        <input type="email" name="email" value=" s" placeholder="Enter your email">
 
         <label>Password</label>
         <input type="password" name="password" placeholder="Enter your password">
