@@ -56,48 +56,9 @@ class AuthController extends Controller
         ],
         401);
 }
-public function getUser(){
-  $user=Auth::user();
- if( $user){;
-  return response()->json([
-    'status'=>200,
-    'mesage'=>'User fetched successfully',
-    'data'=>[
-      'name'=>$user->name,
-      'email'=>$user->email,
-    ],
-  ],200);
- }
- return response()->json([
-  'status'=>401,
-  'message'=>'User not authenticate',
- ],401);
 
-}
-public function updateUser(Request $request,$id){
-  $user=Auth::user();
- if($user->role!='admin'&& $user->id!=$id)
-  {
-    return response()->json([
-      'status'=>'403',
-      'message'=>'You cannot update this user.'
-    ],403);
-  }
-  $user=User::find($id);
-  if(!$user){
-     return response()->json([
-            'message' => 'User not found.'
-        ], 404);
-  }
-   $validate=$request->validate([
-    'name'=>['nullable','string'],
-   ]);
-       $user->update($validate);
-   return response()->json([
-      'status'=>200,
-      'message'=>'User updated successfully',
-    ],200);
-}
+ 
+
 public function updateRole(Request $request, $id)
 {
     $admin = Auth::user();
@@ -154,43 +115,8 @@ public function updatePassword(Request $request){
     'message'=>'Unauthenticated user',
   ],401);
 }
-public function updateMobileno(Request $request){
-  $user=Auth::user();
-  if($user){
-    $validate=$request->validate([
-      'mobile_no'=>['nullable','string'],
-    ]);
-    $user->updateorcreate([
-      'mobile_no'=>$validate['mobile_no']??null,
-    ]);
-    return response()->json([
-      'status'=>200,
-      'message'=>'Mobile number updated successfully',
-    ],200);
-  }
-}
-public function deleteUser(Request $request,$id){
-  $user=Auth::user();
-  if($user->role!='admin'){
-    
-    return response()->json([
-      'status'=>403,
-      'message'=>'Only admin have access to delete user',
-    ],403);
-  }
-  $user = User::find($id);
-    if (!$user) {
-        return response()->json([
-          'status' => '404',
-          'message' => 'User not found.',
-        ], 404);
-    }
-$user->delete();
-  return response()->json([
-    'status'=>200,
-    'message'=>'User deleted successfully',
-  ],200);
-}
+
+
  public function logout(Request $request){
   $request->user()->currentAccessToken()->delete();
      return response()->json([
