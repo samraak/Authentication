@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RoleController;
 
 Route::get('test', function () {
         return response()->json([
@@ -25,6 +26,7 @@ Route::get('test', function () {
     Route::post('createpermission',[PermissionController::class,'storePermission']);
     Route::post('updatepermission/{id}',[PermissionController::class,'updatePermission']);
     Route::delete('deletepermission/{id}',[PermissionController::class,'deletepermission']);
+    Route::post('assignpermission/{id}',[RoleController::class,'assignPermission']);
     Route::post('logout',[AuthController::class,'logout']);
     });
     

@@ -17,6 +17,7 @@ class AuthController extends Controller
         'name'=>$validate['name'],
         'email'=>$validate['email'],
         'password'=>Hash::make($validate['password']),
+         'role_id'=>3
     ]    
     );
     $token = $user->createToken('auth_token')->plainTextToken;
@@ -27,7 +28,7 @@ class AuthController extends Controller
         'id'=>$user->id,
         'name'=>$user->name,
         'email'=>$user->email,
-        'role'=>'user'
+        'role_id'=>$user->role_id
       ],
     ],200);
    }
@@ -44,7 +45,7 @@ class AuthController extends Controller
             'name'=>$user->name,
             'email'=>$user->email,
             'token'=>$token,
-            'role'=>$user->role,
+            'role_id'=>$user->role_id,
           ],
         ],200);
       
@@ -62,7 +63,7 @@ class AuthController extends Controller
 public function updateRole(Request $request, $id)
 {
     $admin = Auth::user();
-    if ($admin->role != 'admin') {
+    if (!$admin->hasPermission('update-role')) {
         return response()->json([
           'status' => '403',
           'message' => 'Only admin can update user roles.',
@@ -75,9 +76,10 @@ public function updateRole(Request $request, $id)
           'message' => 'User not found.',
         ], 404);
     }
-    if ($request->role != 'admin' && $request->role != 'manager' && $request->role != 'user') {
+    $role=Role::findOrfail($role_id);
+    if (!$role) {
         return response()->json([
-          'status' => false,
+          'status' => 400,
           'message' => 'Invalid role.'
         ], 400);
     }
@@ -90,12 +92,18 @@ public function updateRole(Request $request, $id)
           'id'=>$user->id,
             'name' => $user->name,
             'email' => $user->email,
-            'role' => $user->role,
+            'role_id' => $user->role_id,
         ]
     ]);
 }
 public function updatePassword(Request $request){
   $user=Auth::user();
+   if (!$user->hasPermission('update-password')) {
+        return response()->json([
+          'status' => '403',
+          'message' => 'Only admin can update user roles.',
+        ], 403);
+    }
   if($user){
     $validate=$request->validate([
       'password'=>['required','string'],

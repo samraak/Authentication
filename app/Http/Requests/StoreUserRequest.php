@@ -13,8 +13,8 @@ class StoreUserRequest extends FormRequest
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
-    {
-       if(Auth::user()->role_id==1){
+    { $user = auth()->user();
+       if($user->hasPermission('assign-permissions')){
         return true;
        }
        else
@@ -34,7 +34,7 @@ class StoreUserRequest extends FormRequest
             'email' => ['required', 'email', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6'],
             'password_confirmation' => ['required', 'same:password'],
-           'role' => ['required', 'in:admin,manager,user'],
+           'role_id' => ['required',  'exists:roles,id'],
         ];
     }
     public function messages(): array
@@ -46,7 +46,7 @@ class StoreUserRequest extends FormRequest
         'email.email' => 'Please enter a valid email address.',
         'password.required' => 'Password is required.',
         'password.string' => 'Password must be a valid string.',
-        'role.required' => 'Role is Required.',
+        'role_id.required' => 'Role_id is Required.',
         
     ];
 }
@@ -61,11 +61,11 @@ class StoreUserRequest extends FormRequest
     {
         throw new HttpResponseException(response()->json(
             [
-                'success' => false,
+                'success' => 422,
                 'message' => 'Validation Error',
                 'errors' => $validator->errors()
             ],
-            403
+            422
         ));
     }
 
@@ -78,7 +78,7 @@ class StoreUserRequest extends FormRequest
     {
         throw new HttpResponseException(response()->json(
             [
-                'success' => false,
+                'success' => 403,
                 'message' => 'This action is unauthorized',
                 'errors' => [
                     'authorization' => ['You do not have permission.']

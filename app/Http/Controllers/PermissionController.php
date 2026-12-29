@@ -12,7 +12,7 @@ class PermissionController extends Controller
 { 
     public function getPermissions(){
          $user = Auth::user();
-  if ($user->role_id != 1 && $user->role_id != 2) {
+  if ($user->hasPermission('view-permission')) {
     return response()->json([
         'success' => 403,
         'message' => 'Only admin and manager can view permissions.'
@@ -38,7 +38,7 @@ $permissions = Permission::all();
    }
  public function updatePermission(Request $request,$id){
     $user=Auth::user();
- if($user->role_id != 1 )
+ if($user->hasPermission('update-permission') )
   {
     return response()->json([
       'status'=>'403',

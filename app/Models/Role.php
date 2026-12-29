@@ -16,4 +16,8 @@ public function permissions()
 {
     return $this->belongsToMany(Permission::class);
 }
+public function assignPermission($permissionId)
+{
+$this->permissions()->syncWithoutDetaching([$permissionId]);
+}
 }

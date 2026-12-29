@@ -12,7 +12,7 @@ class UserController extends Controller
 public function getUsers()
 {
     $user = Auth::user();
-    if ($user->role_id != 1 && $user->role_id != 2) {
+    if (!$user->hasPermission('list-users')) {
         return response()->json([
             'success' => 403,
             'message' => 'Only admin and manager can view users.'
@@ -44,7 +44,7 @@ public function storeUser(StoreUserRequest $request){
 }
 public function updateUser(Request $request,$id){
   $user=Auth::user();
- if($user->role_id != 1 )
+ if(!user->hasPermission('update-user') )
   {
     return response()->json([
       'status'=>'403',
@@ -68,7 +68,7 @@ public function updateUser(Request $request,$id){
 }
     public function deleteUser(Request $request,$id){
   $user=Auth::user();
-  if($user->role_id != 1 ){
+  if($user->hasPermission('delete-user') ){
     
     return response()->json([
       'status'=>403,

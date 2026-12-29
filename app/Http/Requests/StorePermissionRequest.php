@@ -5,6 +5,7 @@ use Auth;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class StorePermissionRequest extends FormRequest
 {
@@ -13,7 +14,8 @@ class StorePermissionRequest extends FormRequest
      */
     public function authorize(): bool
     {  
-       if(Auth::user()->role_id==1){
+       $user = auth()->user();
+       if($user->hasPermission('assign-permissions')){
         return true;
        }
        else
