@@ -25,7 +25,7 @@ class RegisterRequest extends FormRequest
         return [
              'name'=>['required','string'],
           'email' =>['required','email'],
-          'password'=>['required','string','confirmed'],
+          'password'=>['required','string','min:8','confirmed'],
         ];
     }
     public function messages():array
