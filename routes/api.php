@@ -14,7 +14,7 @@ Route::get('test', function () {
     });
 
     Route::post('register', [AuthController::class, 'register']);
-    Route::post('login', [AuthController::class, 'dologin']);
+    Route::post('login', [AuthController::class, 'dologin'])->middleware('throttle:5,1');
     Route::middleware('auth:sanctum')->group(function (){
     Route::post('updatepassword',[AuthController::class,'updatePassword']);
     Route::post('updaterole/{id}',[AuthController::class,'updateRole']);

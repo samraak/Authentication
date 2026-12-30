@@ -11,7 +11,7 @@ use App\Http\Requests\StorePermissionRequest;
 class PermissionController extends Controller
 { 
     public function getPermissions(){
-         $user = Auth::user();
+  $user = Auth::user();
   if ($user->hasPermission('view-permission')) {
     return response()->json([
         'success' => 403,

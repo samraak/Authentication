@@ -106,9 +106,16 @@ public function updatePassword(Request $request){
     }
   if($user){
     $validate=$request->validate([
-      'password'=>['required','string'],
+      'current_password'=>['required'],
+      'password'=>['required','string','min:8'],
 
     ]);
+    if (!Hash::check($request->current_password, $user->password)){
+      return response()->json([
+        'status'=>'422',
+        'message'=>'Current Password is incorrect.Please Try again.',
+      ],422);
+    }
      $user->update([
             'password' => Hash::make($validate['password']),
         ]);
@@ -118,10 +125,6 @@ public function updatePassword(Request $request){
       'message'=>'Password updated successfully',
     ],200);
   }
-  return response()->json([
-    'status'=>401,
-    'message'=>'Unauthenticated user',
-  ],401);
 }
 
 
